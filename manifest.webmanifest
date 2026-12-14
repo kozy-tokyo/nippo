@@ -1,0 +1,12 @@
+{
+  "name": "業務日報",
+  "short_name": "日報",
+  "start_url": "/nippo/",
+  "scope": "/nippo/",
+  "display": "standalone",
+  "background_color": "#1a73e8",
+  "theme_color": "#1a73e8",
+  "icons": [
+    { "src": "/nippo/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
