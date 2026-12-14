@@ -1,6 +1,6 @@
 {
   "name": "業務日報",
-  "short_name": "日報",
+  "short_name": "業務日報",
   "start_url": "/nippo/",
   "scope": "/nippo/",
   "display": "standalone",
