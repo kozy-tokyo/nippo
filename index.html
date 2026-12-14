@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日報</title>
+  <meta name="apple-mobile-web-app-title" content="日報">
+  <link rel="apple-touch-icon" href="https://drive.google.com/uc?id=16A6oLimFuvixWCi1JZPwoU6r5WwPoIF1&amp;.png">
+  <link rel="icon" type="image/png" href="https://drive.google.com/uc?id=16A6oLimFuvixWCi1JZPwoU6r5WwPoIF1&amp;.png">
+  <script>
+    // 日報フォーム本体のURL（変わったらここだけ直す）
+    var FORM_URL = 'https://script.google.com/macros/s/AKfycbyaZK6hbwEoNbHSsB9ez8xjHXRivZhHkHGyU6Ah-9qMMrHtL_Sy9svpofy9hlasoUtBMQ/exec';
+
+    // ホーム画面から開いたとき（URLに ?go=1 が付いている／アプリ表示）はすぐフォームへ移動
+    if (/[?&]go=1/.test(location.search) || window.navigator.standalone) {
+      location.replace(FORM_URL);
+    } else if (history.replaceState) {
+      // このまま「ホーム画面に追加」すると ?go=1 付きで登録され、次から直接フォームが開く
+      history.replaceState(null, '', location.pathname + '?go=1');
+    }
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: #f4f6f9; color: #333; margin: 0; padding: 24px 16px; line-height: 1.7;
+    }
+    .card {
+      max-width: 480px; margin: 0 auto; background: #fff; border-radius: 16px;
+      padding: 24px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-align: center;
+    }
+    img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 22px; color: #1a73e8; margin: 12px 0 4px; }
+    ol { text-align: left; padding-left: 1.4em; margin: 16px 0; }
+    .btn {
+      display: block; background: #1a73e8; color: #fff; text-decoration: none;
+      padding: 14px; border-radius: 10px; font-weight: bold; font-size: 17px; margin-top: 20px;
+    }
+    .note { font-size: 13px; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="https://drive.google.com/uc?id=16A6oLimFuvixWCi1JZPwoU6r5WwPoIF1&amp;.png" alt="日報アイコン">
+    <h1>業務日報</h1>
+    <p class="note">ホーム画面に追加すると、アイコンから日報をすぐ開けます。</p>
+    <ol>
+      <li>画面下の <strong>共有ボタン</strong>（□に↑のマーク）を押す</li>
+      <li><strong>「ホーム画面に追加」</strong>を押す</li>
+      <li>右上の<strong>「追加」</strong>を押す</li>
+    </ol>
+    <a class="btn" href="#" onclick="location.href=FORM_URL; return false;">日報を開く</a>
+  </div>
+</body>
+</html>
