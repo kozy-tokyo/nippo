@@ -12,8 +12,8 @@
   <link rel="icon" type="image/png" href="https://kozy-tokyo.github.io/nippo/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <script>
-    // 日報フォーム本体のURL（変わったらここと、下の「日報を開く」ボタンの2か所を直す）
-    var FORM_URL = 'https://script.google.com/macros/s/AKfycbyaZK6hbwEoNbHSsB9ez8xjHXRivZhHkHGyU6Ah-9qMMrHtL_Sy9svpofy9hlasoUtBMQ/exec';
+    // 日報フォームは form.html の中に埋め込んで表示する（フォームのURLは form.html に書いてある）
+    var FORM_URL = 'form.html';
 
     // ホーム画面のアイコンから開いたときだけ、すぐ日報フォームへ移動
     var fromHome = window.navigator.standalone === true ||
@@ -65,7 +65,7 @@
       <p>今日の業務と学びを記録しましょう</p>
     </div>
 
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbyaZK6hbwEoNbHSsB9ez8xjHXRivZhHkHGyU6Ah-9qMMrHtL_Sy9svpofy9hlasoUtBMQ/exec">日報を開く</a>
+    <a class="btn" href="form.html">日報を開く</a>
     <p class="sub-note">過去の日報は、日報画面の右上「過去の日報」から見られます。</p>
 
     <div class="card">
